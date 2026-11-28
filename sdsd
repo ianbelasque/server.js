@@ -1,0 +1,40 @@
+const http = require("http");
+const port = process.env.PORT || 3000;
+const nome = process.env.NOME_SITE || "Clube de Games da Escola";
+
+// Dados fixos (não é banco de dados)
+const jogos = [
+  { titulo: "Minecraft", genero: "Construção / Sobrevivência" },
+  { titulo: "Rocket League", genero: "Esporte / Corrida" },
+  { titulo: "Xadrez Online", genero: "Estratégia" }
+];
+
+http.createServer((req, res) => {
+  console.log(`Acesso recebido: ${req.url} em ${new Date().toLocaleString("pt-BR")}`);
+  res.writeHead(200, { "Content-Type": "text/html; charset=utf-8" });
+  res.end(`<!DOCTYPE html>
+<html lang="pt-br">
+<head><meta charset="UTF-8"><title>${nome}</title>
+<style>
+body { font-family: Arial; max-width: 800px; margin: 40px auto; padding: 20px; background: #1e1b2e; color: #f1f1f1; }
+header { background: #6c3bd1; padding: 20px; border-radius: 8px; }
+h2 { color: #39e58c; }
+li { margin: 8px 0; background: #2c2842; padding: 10px; border-radius: 6px; list-style: none; }
+.genero { color: #b9b4d0; font-size: 0.9em; }
+footer { margin-top: 30px; font-size: 0.85em; color: #b9b4d0; }
+</style></head>
+<body>
+<header><h1>${nome}</h1><p>Jogar junto, aprender junto!</p></header>
+<main>
+<h2>Sobre o clube</h2>
+<p>Somos um grupo de estudantes que se reúne para jogar, trocar dicas e organizar campeonatos amistosos,
+sempre com respeito e espírito de equipe.</p>
+<h2>Jogos do mês</h2>
+<ul>${jogos.map(j => `<li><strong>${j.titulo}</strong> <span class="genero">— ${j.genero}</span></li>`).join("")}</ul>
+<h2>Encontros e contato</h2>
+<p>Encontros: quartas-feiras, das 16h às 18h, no laboratório de informática.</p>
+<p>Inscrições: com o professor responsável ou na secretaria.</p>
+</main>
+<footer>Projeto de Computação em Nuvem para Web II</footer>
+</body></html>`);
+}).listen(port, () => console.log(`Servidor ativo na porta ${port}`));
