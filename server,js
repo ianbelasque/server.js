@@ -6,7 +6,8 @@ const nome = process.env.NOME_SITE || "Clube de Games da Escola";
 const jogos = [
   { titulo: "Minecraft", genero: "Construção / Sobrevivência" },
   { titulo: "Rocket League", genero: "Esporte / Corrida" },
-  { titulo: "Xadrez Online", genero: "Estratégia" }
+  { titulo: "Xadrez Online", genero: "Estratégia" },
+  { titulo: "Stardew Valley", genero: "Simulação / Cooperativo" }
 ];
 
 http.createServer((req, res) => {
@@ -31,10 +32,12 @@ footer { margin-top: 30px; font-size: 0.85em; color: #b9b4d0; }
 sempre com respeito e espírito de equipe.</p>
 <h2>Jogos do mês</h2>
 <ul>${jogos.map(j => `<li><strong>${j.titulo}</strong> <span class="genero">— ${j.genero}</span></li>`).join("")}</ul>
+<h2>Próximo campeonato</h2>
+<p>Torneio amistoso de Rocket League — inscrições abertas até o fim do mês!</p>
 <h2>Encontros e contato</h2>
 <p>Encontros: quartas-feiras, das 16h às 18h, no laboratório de informática.</p>
 <p>Inscrições: com o professor responsável ou na secretaria.</p>
 </main>
-<footer>Projeto de Computação em Nuvem para Web II</footer>
+<footer>Projeto de Computação em Nuvem para Web II — versão 2</footer>
 </body></html>`);
 }).listen(port, () => console.log(`Servidor ativo na porta ${port}`));
